@@ -386,14 +386,19 @@
 \begin{frame}
     \assertion{Le filtrage coupe-bande et le recalage angulaire rendent les efforts mesurés exploitables dans le repère tournant de la dent}
 
-    \vspace{-2mm}
-    \hfill\tikz[baseline=(m.base)]\node[fill=jvcorail, text=white, rounded corners=2pt,
-        inner xsep=2.5mm, inner ysep=1.2mm, font=\small\bfseries] (m)
-        {Matériau usiné : acier C35};
+    % Bandeau matériau : pleine largeur, seul au 1er clic (les figures arrivent au 2e)
     \vspace{-1mm}
+    \begin{center}
+        \tikz\node[fill=jvcorail, text=white, rounded corners=3pt,
+            text width=0.9\linewidth, align=center,
+            inner ysep=2mm, font=\Large\bfseries]
+            {Matériau usiné : acier C35};
+    \end{center}
+    \vspace{-2mm}
 
     \begin{columns}[c]
         \column{0.45\linewidth}
+        \onslide<2->
         \begin{figure}
             \centering
             {\fontsize{4.5pt}{5pt}\selectfont
@@ -403,6 +408,7 @@
         \end{figure}
 
         \column{0.5\linewidth}
+        \onslide<2->
         \begin{figure}
             \centering
             {\fontsize{4.5pt}{5pt}\selectfont
@@ -582,7 +588,7 @@
     \vspace{2mm}
     \setlength{\hauteurcarte}{40mm}
     \carte{0.32\linewidth}{ACQUIS 1}{Modèle de puissance}{Comoment torseur d'actions $\otimes$ torseur cinématique\par\vspace{1mm}Coupe prépondérante, \alert{moment non négligeable}, avance négligeable\par\vspace{1mm}Dynamique cohérente avec la puissance électrique de la broche}\hfill
-    \carte{0.32\linewidth}{ACQUIS 2}{Pressions spécifiques (C35)}{Identifiées par régression linéaire sur la section de copeau\par\vspace{1mm}$K_c = 2370$\,MPa (9,5\,\% de la valeur industrielle), $K_f = 926$\,MPa, $K_m$ non nul\par\vspace{1mm}Loi de Kienzle-Victor en $f_z$}\hfill
+    \carte{0.32\linewidth}{ACQUIS 2}{Pressions spécifiques (C35)}{Identifiées par régression linéaire sur la section de copeau\par\vspace{1mm}$K_c = 2370$\,MPa, \\$K_f = 926$\,MPa, $K_m$ non nul\par\vspace{1mm}Loi de Kienzle-Victor en $f_z$}\hfill
     \carte[jvcorail]{0.32\linewidth}{LIMITES}{Ce qui reste à faire}{$W_c$ ne dépend pas de $V_c$ : \alert{aucun minimum} à optimiser avec ce modèle\par\vspace{1mm}Puissance électrique pas encore substituable à la platine ($\eta$, puissance à vide, grandeur scalaire)}
 
     \aretenir{\textbf{À retenir :} pour optimiser, il faut agir sur $V_c$ $\Rightarrow$ connaître la dynamique de la broche, déjà asservie (identification en boucle fermée), puis identifier $W_c(V_c)$ en ligne}

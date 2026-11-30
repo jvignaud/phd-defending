@@ -1,0 +1,94 @@
+%% Creator: Inkscape 1.4.4 (dcaf3e7, 2026-05-05), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'angles_outil.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{407.74018055bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,1.25455064)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{angles_outil.pdf}}%
+    \put(0.73143387,1.01610192){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\kappa_r'$\end{tabular}}}}%
+    \put(0.70206879,1.07303323){\color[rgb]{0.8627451,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{z}_1$\end{tabular}}}}%
+    \put(0.78517019,1.06063688){\color[rgb]{0,0,1}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{z}_2$\end{tabular}}}}%
+    \put(0.47415606,0.93802273){\color[rgb]{0,0,1}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{y}_2$\end{tabular}}}}%
+    \put(0.47076732,0.86849241){\color[rgb]{0.8627451,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{y}_1$\end{tabular}}}}%
+    \put(0.24226893,1.0347925){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{y}_0$\end{tabular}}}}%
+    \put(-0.00204179,1.22024705){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{z}_0$\end{tabular}}}}%
+    \put(0.23101713,0.96490479){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{x}_0$\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{angles_outil.pdf}}%
+    \put(0.73143387,0.59122645){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\kappa_r'$\end{tabular}}}}%
+    \put(0.70206879,0.64815781){\color[rgb]{0.8627451,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{z}_1$\end{tabular}}}}%
+    \put(0.78517019,0.63576146){\color[rgb]{0,0,1}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{z}_2$\end{tabular}}}}%
+    \put(0.47415606,0.51314731){\color[rgb]{0,0,1}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{y}_2$\end{tabular}}}}%
+    \put(0.47076732,0.44361699){\color[rgb]{0.8627451,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{y}_1$\end{tabular}}}}%
+    \put(0.24226893,0.60991708){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{y}_0$\end{tabular}}}}%
+    \put(-0.00204179,0.79537158){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{z}_0$\end{tabular}}}}%
+    \put(0.23101713,0.54002937){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{x}_0$\end{tabular}}}}%
+    \put(0.53987794,0.53386578){\color[rgb]{0,0.45882353,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{z}_3$\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{angles_outil.pdf}}%
+    \put(0.60245299,0.48366554){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\gamma_o$\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{angles_outil.pdf}}%
+    \put(0.73143387,0.16268924){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\kappa_r'$\end{tabular}}}}%
+    \put(0.70206879,0.2196206){\color[rgb]{0.8627451,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{z}_1$\end{tabular}}}}%
+    \put(0.78517019,0.20722425){\color[rgb]{0,0,1}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{z}_2$\end{tabular}}}}%
+    \put(0.47415606,0.0846101){\color[rgb]{0,0,1}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{y}_2$\end{tabular}}}}%
+    \put(0.47076732,0.01507978){\color[rgb]{0.8627451,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{y}_1$\end{tabular}}}}%
+    \put(0.24226893,0.18137987){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{y}_0$\end{tabular}}}}%
+    \put(-0.00204179,0.36683437){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{z}_0$\end{tabular}}}}%
+    \put(0.23101713,0.11149216){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{x}_0$\end{tabular}}}}%
+    \put(0.53987794,0.10532857){\color[rgb]{0,0.45882353,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{y}_3$\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=5]{angles_outil.pdf}}%
+    \put(0.60245299,0.05512833){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\gamma_o$\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=6]{angles_outil.pdf}}%
+    \put(0.81191551,0.17211767){\color[rgb]{0.81568627,0.39215686,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\vec{z}_4$\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=7]{angles_outil.pdf}}%
+    \put(0.78880175,0.12697779){\color[rgb]{0,0,0}\makebox(0,0)[lt]{\lineheight{4.4000001}\smash{\begin{tabular}[t]{l}$\lambda_s$\end{tabular}}}}%
+  \end{picture}%
+\endgroup%

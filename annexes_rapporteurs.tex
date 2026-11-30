@@ -10,44 +10,14 @@
 \begin{frame}
     \assertion{Les méthodes classiques ignorent le préfiltre : l'entrée reconstruite est fausse, d'où un biais structurel}
 
-    \begin{columns}[t]
-        \column{0.5\linewidth}
-        \textbf{Excitation réelle} (PI parallèle, préfiltre sur $C_I$)
-        \[
-            r(k) = r_1(k) + \bigl[C_P(q) + C_I(q)\,\alert{P\!F(q)}\bigr]\, r_2(k)
-        \]
-        \textbf{Hypothèse des méthodes classiques} (structure standard)
-        \[
-            \tilde{r}(k) = r_1(k) + \bigl[C_P(q) + C_I(q)\bigr]\, r_2(k)
-        \]
-        \vspace{-2mm}
-        \begin{itemize}
-            \item Commande reconstruite : $\tilde{u} = u + \alert{C_I(1-P\!F)\,r_2}$
-            \item Erreur d'équation : $G_o\,C_I(1-P\!F)\,r_2$, \alert{corrélée aux instruments} (construits à partir de $r_2$)
-            \item La condition $\mathbb{E}[z_f(k)\,\varepsilon(k)] = 0$ n'est plus vérifiée : la VI ne peut pas être consistante
-        \end{itemize}
-
-        \column{0.45\linewidth}
-        \textbf{Preuve : le biais ne dépend pas du bruit}\par\vspace{1mm}
-        {\scriptsize
-        \begin{tabular}{lccc}
-            \hline
-            $\hat{a}_2$ (réel : \num{0.9048}) & \num{10}\,dB & \num{15}\,dB & \num{20}\,dB \\
-            \hline
-            CLIVSVF   & \num{0.8666} & \num{0.8664} & \num{0.8662} \\
-            CLSRIV    & \num{0.8839} & \num{0.8839} & \num{0.8838} \\
-            \rowcolor{gray!20}
-            CLIVSVFFR & \num{0.9041} & \num{0.9045} & \num{0.9047} \\
-            \rowcolor{gray!20}
-            CLSRIVFR  & \num{0.9048} & \num{0.9048} & \num{0.9048} \\
-            \hline
-        \end{tabular}}
-        \par\vspace{2mm}
-        \begin{itemize}
-            \item Classiques : biais \alert{constant} quand le SNR augmente $\Rightarrow$ erreur de structure, pas d'estimation
-            \item Proposées : biais qui tend vers zéro $\Rightarrow$ consistance retrouvée
-        \end{itemize}
-    \end{columns}
+    \textbf{Excitation réelle} (PI parallèle, préfiltre sur $C_I$)
+    \[
+        r(k) = r_1(k) + \bigl[C_P(q) + C_I(q)\,\alert{P\!F(q)}\bigr]\, r_2(k)
+    \]
+    \textbf{Hypothèse des méthodes classiques} (structure standard)
+    \[
+        \tilde{r}(k) = r_1(k) + \bigl[C_P(q) + C_I(q)\bigr]\, r_2(k)
+    \]
 
     \aretenir{L'écart vient de la \textbf{prise en compte de l'architecture réelle}, pas des propriétés de l'algorithme : avec $P\!F = 1$, les deux familles coïncident.}
     % SOURCE : tab. 3.1 (lignes CLIVSVF, CLSRIV, CLIVSVFFR, CLSRIVFR).
@@ -116,41 +86,6 @@
     % SOURCE : fig. 4.5, 4.6, 4.7.
 \end{frame}
 
-% -----------------------------------------------------------------------------
-\subsection*{Pouvoir discriminant de la validation}
-\begin{frame}
-    \assertion{Le fit en boucle fermée discrimine peu les modèles : la boucle masque les écarts sur $G$}
-
-    \begin{columns}[c]
-        \column{0.5\linewidth}
-        \begin{figure}
-            \centering
-            {\fontsize{5pt}{5pt}\selectfont
-                \def\svgwidth{\textwidth}
-                \import{images/}{comp_est.pdf_tex}}
-            \caption{Validation : MC 93,1\,\%, CLIVSVFFR 90,5\,\%, CLSRIVFR 90,6\,\%, CLRIVFR 97,6\,\%}
-        \end{figure}
-
-        \column{0.47\linewidth}
-        \textbf{Pourquoi le fit est peu sensible}
-        \begin{itemize}
-            \item $\hat{y} = \hat{T}\,r_2$ avec $\hat{T} = \dfrac{\hat{G}C}{1+\hat{G}C}$
-            \item $|\hat{G}C| \gg 1$ (sous $\omega_u \approx 330$\,rad/s) : $\hat{T} \approx 1$ quel que soit $\hat{G}$
-            \item $|\hat{G}C| \ll 1$ : $\hat{T}$ petit, écarts atténués
-            \item Seule la zone autour de $\omega_u$ discrimine
-            \item CLRIVFR gagne surtout par son \alert{modèle de bruit} (prédiction)
-        \end{itemize}
-        \textbf{Validations complémentaires}
-        \begin{itemize}
-            \item Prédire la \alert{commande} $u$ (sensible à $1/G$)
-            \item Tests de blancheur des résidus et d'intercorrélation $r$/résidus
-            \item Validation croisée sur un autre jeu, autre point de fonctionnement
-        \end{itemize}
-    \end{columns}
-    % SOURCE : fig. 4.11.
-    % À COMPLÉTER si demandé : bande excitée par la SBPA (période d'horloge, densité spectrale de r2).
-\end{frame}
-
 % =============================================================================
 \section{Filtre stabilisateur et intégrateur}
 
@@ -204,7 +139,7 @@
             \item Jusqu'à $\approx 300$\,rad/s : gain et phase \alert{superposés} pour 50, 100 et 500\,Hz : pente de $-20$\,dB/déc, phase $-90^\circ$ (270° sur l'axe)
             \item 50 et 100\,Hz : modèles quasi identiques sur toute la bande (écart $\approx 1$\,dB près de Nyquist)
             \item 500\,Hz ($\omega_c \approx 3140$\,rad/s) : écart au-delà de $\approx 500$\,rad/s, jusqu'à $\approx 6$\,dB, creux de phase vers $10^3$\,rad/s
-            \item $f_c = 100$\,Hz : dans la zone où le modèle est \alert{insensible} au choix, au-dessus de $\omega_u \approx 330$\,rad/s
+            \item $f_c = 100$\,Hz : dans la zone où le modèle est \alert{insensible} au choix, au-dessus de $\omega \approx 330$\,rad/s
         \end{itemize}
     \end{columns}
     % SOURCE : images/matlab/comp_filtre.fig (nouvelle figure, hors manuscrit).
@@ -221,7 +156,7 @@
         \column{0.48\linewidth}
         \textbf{Conséquences de l'inversion}
         \begin{itemize}
-            \item Le pôle en $z = 1$ est \alert{imposé}, pas estimé : un pôle lent $f/J \ll \omega_c$ n'est pas distinguable
+            \item Le pôle en $z = 1$ est \alert{imposé}
             \item $\omega \gg \omega_c$ : $F^{-1} \approx 1$ $\Rightarrow$ $\hat{G} \approx \hat{G}^*$
             \item $\omega \ll \omega_c$ : gain $\omega_c/\omega$ $\Rightarrow$ les erreurs relatives de $\hat{G}^*$ sont conservées, les erreurs absolues amplifiées
             \item Bruit : $H^* = F\,H_o$ ; $y^*$ plus bruité (fit de 49 à 66\,\% sur $y^*$)
@@ -233,10 +168,6 @@
             \item Pôles/zéros de $\hat{G}^*$ : deux paires \alert{se compensent}, il reste un pôle sur le cercle unité (fig. 4.9)
             \item Modèle de bruit : comportement intégrateur jusqu'à 1000\,rad/s (fig. 4.10)
             \item Validation en boucle fermée sur $y$ (non filtré) : fit de \alert{97,6\,\%}
-        \end{itemize}
-        \textbf{Limite}
-        \begin{itemize}
-            \item Près de Nyquist, gain $\approx -40$\,dB et phase $\to 0^\circ$ : artefact au-delà de $f_c$
         \end{itemize}
     \end{columns}
     % SOURCE : §4.2.4-4.2.5, fig. 4.7 à 4.10, éq. (4.8).
@@ -325,7 +256,7 @@
         \column{0.48\linewidth}
         \textbf{Ce qui est représentatif}
         \begin{itemize}
-            \item Le \alert{moment} : grandeur la moins fiable, et la plus corrigée (écarts de 6 à 7,5\,\%)
+            \item Le \alert{moment} : grandeur la moins fiable, et la plus corrigée
             \item $k_{f,z} \approx 1$ : l'étalonnage constructeur en force est confirmé
             \item Capteurs piézoélectriques linéaires sur la gamme : les coefficients en force s'extrapolent
         \end{itemize}
@@ -375,36 +306,6 @@
 \end{frame}
 
 % -----------------------------------------------------------------------------
-\subsection*{Engagement radial}
-\begin{frame}
-    \assertion{Le modèle est écrit pour un engagement radial quelconque ; le rainurage a été choisi pour les essais}
-
-    \begin{columns}[t]
-        \column{0.48\linewidth}
-        \textbf{Où intervient $a_e$}
-        \begin{itemize}
-            \item Épaisseur moyenne : $h_m = \dfrac{f_z\, a_e \sin\kappa_r}{2R\arcsin\left(\frac{a_e}{R}\right)}$ (éq. 2.20)
-            \item Bornes d'entrée/sortie de dent $\theta_e(a_e)$, $\theta_s(a_e)$ dans $h(\theta)$
-            \item $K_c(h_m)$ par Kienzle-Victor : l'effet de $a_e$ passe par $h_m$
-            \item Régression sur $A_d$ et comoment inchangés
-        \end{itemize}
-        \column{0.48\linewidth}
-        \textbf{Pourquoi le rainurage}
-        \begin{itemize}
-            \item Une passe contient l'usinage \alert{en avalant puis en opposition}
-            \item Engagement maximal et constant : section de copeau la plus grande, meilleur SNR sur la platine
-            \item Aucune incertitude sur la position latérale de l'outil
-        \end{itemize}
-        \textbf{Suite}
-        \begin{itemize}
-            \item Essais à $a_e < 2R$ pour valider $K_c$, $K_f$, $K_m$ en engagement partiel
-        \end{itemize}
-    \end{columns}
-    % SOURCE : §2.2.4, éq. (2.20)-(2.22).
-    % À VÉRIFIER : expression des bornes theta_e, theta_s en fonction de ae dans le manuscrit.
-\end{frame}
-
-% -----------------------------------------------------------------------------
 \subsection*{Angle de coupe et outils cylindriques}
 \begin{frame}
     \assertion{L'angle de coupe agit sur les efforts, déjà absorbés par $K_c$, $K_f$, $K_m$ ; le modèle reste valable pour $\kappa_r = 90^\circ$}
@@ -414,8 +315,8 @@
         \begin{figure}
             \centering
             {\fontsize{5pt}{5pt}\selectfont
-                \def\svgwidth{\textwidth}
-                \import{images/}{schema_fraise.pdf_tex}}
+                \def\svgwidth{.9\textwidth}
+                \import{images/}{angles_outil.pdf_tex}}
             \caption{Géométrie de la fraise}
         \end{figure}
 
@@ -448,7 +349,7 @@
         \textbf{Méthode actuelle (une dent)}
         \begin{itemize}
             \item $\theta = 0^\circ$ repéré par le maximum de $|Y_k|$
-            \item Valable si un seul copeau est en prise
+            \item Valable si une seule dent est en prise
             \item Sensible aux transitoires et à l'arrachement du copeau : $K_m$ mal estimé
         \end{itemize}
         \textbf{Avec $Z$ dents}
@@ -459,7 +360,7 @@
         \column{0.48\linewidth}
         \textbf{Pistes}
         \begin{itemize}
-            \item Position angulaire de broche par la \alert{CN} (codeur, OPC-UA) au lieu de l'effort
+            \item Position angulaire de broche par la \alert{CN} (codeur externe) au lieu de l'effort
             \item Modèle mécaniste sommé sur les dents, inversé par moindres carrés sur un tour
             \item Énergie spécifique en \alert{moyenne par tour} : $W_c = \bar{P}_c / Q$, sans localisation angulaire
             \item À terme : puissance électrique de broche à la place de la platine (chapitre 2)
