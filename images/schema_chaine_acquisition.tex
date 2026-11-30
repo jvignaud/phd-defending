@@ -105,7 +105,7 @@
     \draw[mecanique] (fraise.east) -- node[etiq, above=0.5mm] {$F$, $M$} (platine.west);
     % efforts (analogique, charges puis tensions)
     \draw[analog] (platine.east) -- node[etiq, above=1.5mm] {charges (pC)} (eclateur.west);
-    \draw[analog] (eclateur) -- node[etiq, above=1.5mm] {8 forces} (amplis);
+    \draw[analog] (eclateur) -- node[etiq, above=1.5mm] {8 signaux} (amplis);
     \draw[analog] (amplis) -- node[etiq, above=1.5mm] {pC $\to$ V} (stgm);
     % puissance : variateur -> moteur, mesurée par le XHS
     \coordinate (cable) at (variateur.north |- xhs.west);

@@ -146,7 +146,7 @@
 
 % =============================================================================
 \section*{Introduction}
-\addtocounter{section}{-1}% section non numérotée : ne pas décaler la numérotation
+\addtocounter{section}{-2}% section non numérotée : ne pas décaler la numérotation
 % BUDGET : ~5 min (4 diapos)
 % =============================================================================
 
@@ -180,7 +180,7 @@
 \end{frame}
 
 \begin{frame}
-    \assertion{L'objectif : consommer l'énergie juste nécessaire à la coupe, et la maintenir stable}
+    \assertion{L'objectif : consommer l'énergie juste nécessaire à la coupe, et la maintenir optimale}
 
     \begin{columns}[c]
         \column{0.5\linewidth}
@@ -192,8 +192,8 @@
         \column{0.45\linewidth}
         \begin{itemize}
             \item \textbf{Sobriété énergétique :} ne pas dépenser plus que ce que la coupe exige
-            \item \textbf{Surtout, stabilisation :} une énergie \alert{constante} pendant l'usinage, malgré les variations de matière et d'engagement
-            \item Un procédé stable profite à l'outil, à la broche et à la régularité de l'état de surface
+            \item \textbf{Surtout, stabilisation :} une énergie \alert{minimale} pendant l'usinage, malgré les variations de matière et d'engagement
+            \item Un procédé optimal profite à l'outil, à la broche et à l'état de surface
         \end{itemize}
         \aretenir{\textbf{Perspective (hypothèse) :} une énergie mécanique maîtrisée pourrait favoriser des contraintes résiduelles de \alert{compression}, donc la tenue en fatigue}
     \end{columns}
@@ -212,7 +212,7 @@
         \input{images/schema_fil_rouge.tex}
         \caption{Fil rouge de la thèse : de la mesure jusqu'à l'optimisation sur machine}
     \end{figure}
-
+    \pause
     \setlength{\hauteurcarte}{17mm}
     \carte[jvcorail]{0.32\linewidth}{VERROU 1}{Connaître l'énergie en ligne}{Mesure fiable des efforts et modèle de puissance \alert{calculable pendant l'usinage}}\hfill
     \carte[jvcorail]{0.32\linewidth}{VERROU 2}{Identifier en boucle fermée}{Boucle de vitesse Sinamics \alert{non désactivable} : pas d'identification directe de la broche}\hfill
@@ -220,6 +220,7 @@
     % ORAL : poser ici la question de recherche en une phrase.
 \end{frame}
 
+\section*{Plan}
 \begin{frame}
     \assertion{Quatre contributions, de la mesure jusqu'à l'optimisation sur machine}
 
@@ -233,10 +234,6 @@
     \carte[jvbleu]{0.24\linewidth}{03}{Identification en boucle fermée}{\textbf{Pourquoi ?} Agir sur la broche exige de connaître sa dynamique, or sa boucle de vitesse \alert{ne se désactive pas}\par\vspace{1mm}\textbf{Apport :} 4 algorithmes adaptés au régulateur du variateur Sinamics}\hfill
     \carte[jvbleu]{0.24\linewidth}{04}{Optimisation en ligne}{\textbf{Pourquoi ?} Sans effet de série, les conditions optimales doivent être trouvées \alert{pendant l'usinage}\par\vspace{1mm}\textbf{Apport :} RPEM sur un modèle empirique de l'énergie spécifique en fonction de $V_c$, validé sur machine}
     % ORAL : annoncer que la contribution 3 est le cœur théorique.
-\end{frame}
-
-\begin{frame}[sanssoustitre]{Plan}
-    \tableofcontents
 \end{frame}
 
 % =============================================================================
@@ -319,6 +316,7 @@
 
 \begin{frame}
     \assertion{$k_{f,z}$ reste à moins de 1 \% de 1 sur toute la platine ; $k_{m,z}$ dépend de la position, avec un écart pouvant aller à 30 \%}
+    \centerline{\textbf{$k_{f,z}$ et $k_{m,z}$ : coefficients d'étalonnage de la platine (et non des pressions spécifiques)}}
     \begin{figure}
         \centering
         \input{images/surfaces_k.tex}
@@ -331,9 +329,9 @@
 
     \vspace{2mm}
     \setlength{\hauteurcarte}{38mm}
-    \carte{0.32\linewidth}{ACQUIS 1}{Chaîne d'acquisition}{Efforts (platine Kistler), cinématique (commande numérique, OPC-UA) et puissance électrique (Sirius XHS) \alert{synchronisés} dans DewesoftX}\hfill
-    \carte{0.32\linewidth}{ACQUIS 2}{Étalonnage par cobot}{Force : $k_{f,z}$ à moins de 1\,\% de 1 sur toute la platine\par\vspace{1mm}Moment : $k_{m,z}$ \alert{dépend du point d'application}, jusqu'à 30\,\% d'écart}\hfill
-    \carte[jvcorail]{0.32\linewidth}{LIMITES}{Ce qui reste à faire}{Axe $z$ seul, hystérésis, précision du robot ($\approx$\,0,5\,mm)\par\vspace{1mm}Platine invasive et coûteuse : à terme, la remplacer par la puissance électrique de la broche}
+    \carte{0.32\linewidth}{ACQUIS 1}{Chaîne d'acquisition}{\begin{itemize}\item Efforts : platine Kistler\item Cinématique : commande numérique (OPC-UA)\item Puissance électrique : Sirius XHS\item \alert{Synchronisés} dans DewesoftX\end{itemize}}\hfill
+    \carte{0.32\linewidth}{ACQUIS 2}{Étalonnage par cobot}{\begin{itemize}\item Force : $k_{f,z}$ à moins de 1\,\% de 1 sur toute la platine\item Moment : $k_{m,z}$ \alert{dépend du point d'application}, jusqu'à 30\,\% d'écart\end{itemize}}\hfill
+    \carte[jvcorail]{0.32\linewidth}{LIMITES}{Ce qui reste à faire}{\begin{itemize}\item Axe $z$ seul\item Hystérésis\item Précision du robot ($\approx$\,0,5\,mm)\item Platine invasive et coûteuse : à remplacer à terme par la puissance électrique de la broche\end{itemize}}
 
     \aretenir{\textbf{À retenir :} la matrice d'étalonnage rend les mesures d'effort et de moment selon $z$ fiables en tout point d'application $\Rightarrow$ le comoment des torseurs, donc l'énergie spécifique, devient calculable}
     % ORAL : synthèse en 30 s ; insister sur le gain du moment (jusqu'à 30 %).
@@ -353,8 +351,8 @@
     \vspace{-5mm}
     \begin{align*}
         P_{\text{Outil/Pièce}} = & \{\tau_{\text{Outil}\to\text{Pièce}}\} \otimes \{\mathcal{V}_{\text{Pièce/Outil}}\}                                                                                                             \\
-                               = & \uncover<3->{\alert<3>{- F_{\vec{e}_r,\text{Outil}\to\text{Pièce}} \|V_{F,\vec{x},\text{Outil/Pièce}}\| \cos(\theta)}} \uncover<2->{\alert<2>{- M_{P,\vec{e}_z,\text{Outil}\to\text{Pièce}} \|\omega_{\vec{z},\text{Outil/Pièce}}\|}} \\
-                               & \alert<1>{- F_{\vec{e}_\theta,\text{Outil}\to\text{Pièce}} \left(\|\omega_{\vec{z},\text{Outil/Pièce}}\|\left(R+\frac{a_p}{2}\cot(\kappa_r)\right)-\|V_{F,\vec{x},\text{Outil/Pièce}}\| \sin(\theta)\right)}
+                               = & \alert<1>{- F_{\vec{e}_\theta,\text{Outil}\to\text{Pièce}} \left(\|\omega_{\vec{z},\text{Outil/Pièce}}\|\left(R+\frac{a_p}{2}\cot(\kappa_r)\right)-\|V_{F,\vec{x},\text{Outil/Pièce}}\| \sin(\theta)\right)} \\
+                                 & \uncover<2->{\alert<2>{- M_{P,\vec{e}_z,\text{Outil}\to\text{Pièce}} \|\omega_{\vec{z},\text{Outil/Pièce}}\|}} \uncover<3->{\alert<3>{- F_{\vec{e}_r,\text{Outil}\to\text{Pièce}} \|V_{F,\vec{x},\text{Outil/Pièce}}\| \cos(\theta)}}
     \end{align*}
 
     \begin{columns}[T]
@@ -441,7 +439,7 @@
         \vspace{1mm}
         \tuile{0.32\linewidth}{2370\,{\scriptsize MPa}}{$K_c$ (coupe)}\hfill
         \tuile{0.32\linewidth}{926\,{\scriptsize MPa}}{$K_f$ (avance)}\hfill
-        \tuile{0.32\linewidth}{$-7{,}34$\,{\scriptsize N.m/mm$^2$}}{$K_m$ (moment)}
+        \tuile[jvbleu]{0.32\linewidth}{$-7{,}34$\,{\scriptsize N.m/mm$^2$}}{$K_m$ (moment)}
         \vspace{1mm}
         \begin{itemize}
             \item Ordonnées à l'origine : \alert{effet d'arête} (frottement en dépouille, labourage) et linéarisation locale autour de $A_{d,m}$
@@ -511,7 +509,12 @@
             W_c = \frac{P_{\text{méca}}}{Q}, \qquad Q = a_e\, a_p\, V_f
         \end{equation*}
         \begin{itemize}
-            \item Modèle statique : $V_c$ n'intervient pas, alors que la norme COM observe une évolution de $W_c$ avec $V_c$
+            \item \textbf{Modèle statique simplifié :}
+                  \begin{itemize}
+                      \item loi de \textsc{Martellotti} : efforts proportionnels à la section de copeau
+                      \item loi de \textsc{Kienzle-Victor} : pressions spécifiques fonctions de $f_z$ seule
+                      \item $\Rightarrow$ $V_c$ n'intervient pas, alors que la norme COM observe une évolution de $W_c$ avec $V_c$
+                  \end{itemize}
         \end{itemize}
     \end{columns}
     % SOURCE : fig. 2.16 ; éq. (2.31)-(2.32).
@@ -587,9 +590,9 @@
 
     \vspace{2mm}
     \setlength{\hauteurcarte}{40mm}
-    \carte{0.32\linewidth}{ACQUIS 1}{Modèle de puissance}{Comoment torseur d'actions $\otimes$ torseur cinématique\par\vspace{1mm}Coupe prépondérante, \alert{moment non négligeable}, avance négligeable\par\vspace{1mm}Dynamique cohérente avec la puissance électrique de la broche}\hfill
-    \carte{0.32\linewidth}{ACQUIS 2}{Pressions spécifiques (C35)}{Identifiées par régression linéaire sur la section de copeau\par\vspace{1mm}$K_c = 2370$\,MPa, \\$K_f = 926$\,MPa, $K_m$ non nul\par\vspace{1mm}Loi de Kienzle-Victor en $f_z$}\hfill
-    \carte[jvcorail]{0.32\linewidth}{LIMITES}{Ce qui reste à faire}{$W_c$ ne dépend pas de $V_c$ : \alert{aucun minimum} à optimiser avec ce modèle\par\vspace{1mm}Puissance électrique pas encore substituable à la platine ($\eta$, puissance à vide, grandeur scalaire)}
+    \carte{0.32\linewidth}{ACQUIS 1}{Modèle de puissance}{\begin{itemize}\item Comoment torseur d'actions $\otimes$ torseur cinématique\item Coupe prépondérante, \alert{moment non négligeable}, avance négligeable\item Dynamique cohérente avec la puissance électrique\end{itemize}}\hfill
+    \carte{0.32\linewidth}{ACQUIS 2}{Pressions spécifiques (C35)}{\begin{itemize}\item Régression linéaire sur la section de copeau\item $K_c = 2370$\,MPa, $K_f = 926$\,MPa\item $K_m$ non nul\item Loi de Kienzle-Victor en $f_z$\end{itemize}}\hfill
+    \carte[jvcorail]{0.32\linewidth}{LIMITES}{Ce qui reste à faire}{\begin{itemize}\item $W_c$ indépendante de $V_c$ : \alert{aucun minimum} à optimiser\item Puissance électrique pas encore substituable à la platine ($\eta$, puissance à vide, grandeur scalaire)\end{itemize}}
 
     \aretenir{\textbf{À retenir :} pour optimiser, il faut agir sur $V_c$ $\Rightarrow$ connaître la dynamique de la broche, déjà asservie (identification en boucle fermée), puis identifier $W_c(V_c)$ en ligne}
     % ORAL : synthèse en 30 s ; la limite « pas de minimum » motive les deux sections suivantes.
@@ -656,7 +659,7 @@
         {\color{alerted text.fg!80!black}%
             $^5$Vignaud \emph{et al.}, \emph{ECC}, 2025 \quad
             $^6$Vignaud \emph{et al.}, \emph{ROCOND}, 2025 \quad
-            $^7$Vignaud \emph{et al.}, \emph{IEEE TAC} (soumis)}\par}
+            $^7$Vignaud \emph{et al.}, \emph{IEEE CST} (soumis)}\par}
 
 
     % SOURCE : § 3.3.6 Positionnement.
@@ -665,6 +668,25 @@
     % ORAL : lire l'escalier (une marche = un apport) : LS -> IV (+ instruments,
     % biais réduit) -> SRIV (+ préfiltrage optimal) -> RIV (+ modèle de bruit).
     % SOURCE : fig. 3.8 à 3.10 (schémas des méthodes). Détails algorithmiques => ANNEXES.
+\end{frame}
+
+\begin{frame}
+    \assertion{L'apport porte sur l'excitation externe $r$ : le préfiltre $P\!F$ y apparaît sur la voie intégrale du PI}
+
+    \vspace{2mm}
+    \textbf{Excitation réelle} (PI parallèle, préfiltre sur $C_I$) : prise en compte par les \alert{algorithmes proposés}
+    \[
+        r(k) = r_1(k) + \bigl[C_P(q) + C_I(q)\,\alert{P\!F(q)}\bigr]\, r_2(k)
+    \]
+    \textbf{Hypothèse des méthodes classiques} (régulateur générique $C$)
+    \[
+        \tilde{r}(k) = r_1(k) + \bigl[C_P(q) + C_I(q)\bigr]\, r_2(k)
+    \]
+
+    \aretenir{\textbf{Contribution :} $r$ est reconstruite avec $P\!F$ $\Rightarrow$ les instruments $x$ et $\nu$, simulés à partir de $r$, sont corrects et le biais structurel disparaît. Avec $P\!F = 1$, on retrouve les méthodes classiques.}
+    % ORAL : r_1 = anticipation, r_2 = consigne de vitesse ; la seule différence entre les deux
+    % familles est le terme C_I PF. C'est ce terme qui fait l'apport des quatre algorithmes.
+    % SOURCE : § 3.3 ; voir aussi l'annexe « Méthodes classiques : pourquoi biaisées ? ».
 \end{frame}
 
 \begin{frame}
@@ -751,7 +773,7 @@
 \end{frame}
 
 \begin{frame}
-    \assertion{En bruit coloré, CLRIVFR est la plus consistante et estime aussi le modèle de bruit}
+    \assertion{En bruit coloré, CLRIVFR donne les estimations les plus précises et estime aussi le modèle de bruit}
 
     \vspace{0.5mm}
     \hfill\tikz[baseline=(m.base)]\node[fill=jvcorail, text=white, rounded corners=2pt,
@@ -804,7 +826,7 @@
         \begin{figure}
             \centering
             \resizebox{\linewidth}{!}{\input{images/schema_broche_interpolation.tex}}
-            \caption{Signaux concaténés}
+            \caption{Boucle de vitesse sur machine : interpolateur et commande anticipatrice ($r_1 = J\,\dot{r}_2$), sans préfiltre}
         \end{figure}
         \begin{itemize}
             \item SBPA générée par actions synchrones
@@ -845,7 +867,7 @@
 
         \column{0.4\linewidth}
         \[
-            F(q) = \frac{\dfrac{2}{\omega_c T_e + 2}\left(1 - q^{-1}\right)}{1 + \dfrac{\omega_c T_e - 2}{\omega_c T_e + 2}\, q^{-1}}, \quad \omega_c = 628\,\text{Hz}
+            F(q) = \frac{\dfrac{2}{\omega_c T_e + 2}\left(1 - q^{-1}\right)}{1 + \dfrac{\omega_c T_e - 2}{\omega_c T_e + 2}\, q^{-1}}, \quad \omega_c = 628\,\text{rad/s}
         \]
         \begin{itemize}
             \item Constat : intégrateur pur (moteur)
@@ -892,7 +914,7 @@
         \column{0.4\linewidth}
         \begin{itemize}
             \item Estimation avec la méthode CLRIVFR
-            \item Basses vitesses des couplages étoile/triangle sont différentes
+            \item Basses vitesses de chacun des couplages étoile/triangle sont similaires
             \item Incertitudes en hautes fréquences
         \end{itemize}
     \end{columns}
@@ -907,9 +929,9 @@
 
     \vspace{2mm}
     \setlength{\hauteurcarte}{42mm}
-    \carte{0.32\linewidth}{ACQUIS 1}{Quatre algorithmes}{Adaptés au PI parallèle avec préfiltre sur la voie intégrale, en temps discret et continu\par\vspace{1mm}Biais réduit par rapport aux méthodes classiques (Monte-Carlo)\par\vspace{1mm}CLRIVFR : la plus consistante, \alert{estime aussi le bruit}}\hfill
-    \carte{0.32\linewidth}{ACQUIS 2}{Validation sur machine}{SBPA injectée par G-code, traces variateur concaténées\par\vspace{1mm}CLRIVFR : \alert{fit de 97,6\,\%} en validation\par\vspace{1mm}Modèles cohérents de 1000 à 5000\,tr/min}\hfill
-    \carte[jvcorail]{0.32\linewidth}{PERSPECTIVES}{Ce qui reste à faire}{Modèle incertain en hautes fréquences : concevoir une \alert{\mbox{commande robuste}} à ces incertitudes}
+    \carte{0.32\linewidth}{ACQUIS 1}{Quatre algorithmes}{\begin{itemize}\item PI parallèle avec préfiltre sur la voie intégrale\item Temps discret et temps continu\item Biais réduit par rapport aux méthodes classiques (Monte-Carlo)\item CLRIVFR : la plus précise, \alert{estime aussi le bruit}\end{itemize}}\hfill
+    \carte{0.32\linewidth}{ACQUIS 2}{Validation sur machine}{\begin{itemize}\item SBPA injectée par G-code\item Traces variateur concaténées\item CLRIVFR : \alert{fit de 97,6\,\%} en validation\item Modèles cohérents de 1000 à 5000\,tr/min\end{itemize}}\hfill
+    \carte[jvcorail]{0.32\linewidth}{PERSPECTIVES}{Ce qui reste à faire}{\begin{itemize}\item Modèle incertain en hautes fréquences\item Concevoir une \alert{\mbox{commande robuste}} à ces incertitudes\end{itemize}}
 
     \aretenir{\textbf{À retenir :} la broche est connue et ses incertitudes sont bornées $\Rightarrow$ on peut la piloter en $V_c$ et, à terme, concevoir une commande robuste}
     % ORAL : synthèse en 30 s ; cœur théorique de la thèse.
@@ -933,9 +955,10 @@
         \column{0.55\linewidth}
         \begin{figure}
             \centering
-            {\fontsize{10pt}{5pt}\selectfont
+            {\fontsize{7pt}{8pt}\selectfont
                 \def\svgwidth{\textwidth}
-                \import{images/}{energie_spec_Wc.pdf_tex}}
+                \only<1>{\import{images/}{energie_spec_Wc_no_parab.pdf_tex}}
+                \only<2>{\import{images/}{energie_spec_Wc.pdf_tex}}}
             \caption{Énergie spécifique $W_c$ en fonction de la vitesse de coupe $V_c$}
         \end{figure}
         \column{0.4\linewidth}
@@ -1126,6 +1149,7 @@
 \end{frame}
 
 \begin{frame}
+    \vspace{-0.3cm}
     \assertion{Synthèse : algorithmes fonctionnels en simulation, optimum trouvé sur machine, démarche transposable au titane}
 
     \vspace{-2mm}
@@ -1140,10 +1164,11 @@
         \end{figure}
 
         \column{0.62\linewidth}
+        \vspace{-0.3cm}
         \setlength{\hauteurcarte}{0mm}
-        \carte{\linewidth}{ACQUIS 1 \textperiodcentered{} SIMULATION}{Algorithmes fonctionnels}{$V_c$, $f_z$, puis les deux : convergence vers l'optimum du modèle}\par\vspace{1mm}
-        \carte{\linewidth}{ACQUIS 2 \textperiodcentered{} MACHINE (C35)}{Optimum trouvé en ligne}{$V_c \to$ \alert{244,9\,m/min} (préconisation : 250\,m/min)}\par\vspace{1mm}
-        \carte[jvcorail]{\linewidth}{ACQUIS 3 \textperiodcentered{} TITANE}{Généralisation possible}{\alert{Minimums locaux} de $W_c$ à 24 et 32\,m/min : modèle parabolique transposable}
+        \carte{\linewidth}{ACQUIS 1 \textperiodcentered{} SIMULATION}{Algorithmes fonctionnels}{\begin{itemize}\item Optimisation en $V_c$, en $f_z$, puis les deux\item Convergence vers l'optimum du modèle\end{itemize}}\par\vspace{1mm}
+        \carte{\linewidth}{ACQUIS 2 \textperiodcentered{} MACHINE (C35)}{Optimum trouvé en ligne}{\begin{itemize}\item $V_c \to$ \alert{244,9\,m/min}\item Préconisation : 250\,m/min\end{itemize}}\par\vspace{1mm}
+        \carte[jvcorail]{\linewidth}{ACQUIS 3 \textperiodcentered{} TITANE}{Généralisation possible}{\begin{itemize}\item \alert{Minimums locaux} de $W_c$ à 24 et 32\,m/min\item Modèle parabolique transposable\end{itemize}}
     \end{columns}
 
     \vspace{1mm}
@@ -1180,26 +1205,26 @@
 \end{frame}
 
 \begin{frame}
+    \vspace{-3mm}
     \assertion{Les trois verrous sont levés, de la mesure jusqu'à l'optimisation sur machine}
 
-    \vspace{1mm}
     \setlength{\hauteurcarte}{50mm}
-    \carte{0.32\linewidth}{VERROU 1 \textperiodcentered{} CH.~1--2}{Connaître l'énergie en ligne}{\textbf{Ch.~1 :} efforts, cinématique et puissance électrique synchronisés ; étalonnage par cobot, $k_{m,z}$ dépend du point d'application (\alert{jusqu'à 30\,\%})\par\vspace{1mm}\textbf{Ch.~2 :} puissance par comoment des torseurs, \alert{calculable en ligne}, cohérente avec la puissance électrique}\hfill
-    \carte[jvbleu]{0.32\linewidth}{VERROU 2 \textperiodcentered{} CH.~3--4}{Identifier en boucle fermée}{\textbf{Ch.~3 :} 4 algorithmes pour le PI parallèle avec préfiltre, en discret et en continu ; biais réduit, CLRIVFR estime aussi le bruit\par\vspace{1mm}\textbf{Ch.~4 :} \alert{fit de 97,6\,\%} sur machine, modèle cohérent de 1000 à 5000\,tr/min}\hfill
-    \carte[jvcorail]{0.32\linewidth}{VERROU 3 \textperiodcentered{} CH.~4}{Optimiser en temps réel}{RPEM sur un modèle empirique $W_c(V_c)$ : \alert{fonctionnelle en simulation} ($V_c$, $f_z$, puis les deux)\par\vspace{1mm}Sur machine : $V_c \to$ \alert{244,9\,m/min} (préconisation : 250\,m/min) ; minimums aussi observés sur titane}
+    \carte{0.32\linewidth}{VERROU 1 \textperiodcentered{} CH.~1--2}{Connaître l'énergie en ligne}{\textbf{Ch.~1}\begin{itemize}\item Efforts, cinématique et puissance électrique synchronisés\item Étalonnage par cobot : $k_{m,z}$ varie \alert{jusqu'à 30\,\%}\end{itemize}\textbf{Ch.~2}\begin{itemize}\item Puissance par comoment des torseurs\item \alert{Calculable en ligne}, cohérente avec la puissance électrique\end{itemize}}\hfill
+    \carte[jvbleu]{0.32\linewidth}{VERROU 2 \textperiodcentered{} CH.~3--4}{Identifier en boucle fermée}{\textbf{Ch.~3}\begin{itemize}\item 4 algorithmes pour le PI parallèle avec préfiltre\item Temps discret et temps continu\item Biais réduit, CLRIVFR estime aussi le bruit\end{itemize}\textbf{Ch.~4}\begin{itemize}\item \alert{Fit de 97,6\,\%} sur machine\item Modèle cohérent de 1000 à 5000\,tr/min\end{itemize}}\hfill
+    \carte[jvcorail]{0.32\linewidth}{VERROU 3 \textperiodcentered{} CH.~4}{Optimiser en temps réel}{\begin{itemize}\item RPEM sur un modèle empirique $W_c(V_c)$\item \alert{Fonctionnelle en simulation} ($V_c$, $f_z$, puis les deux)\item Sur machine : $V_c \to$ \alert{244,9\,m/min} (préconisation : 250\,m/min)\item Minimums aussi observés sur titane\end{itemize}}
 
     \aretenir{\textbf{Fil rouge :} mesurer $\rightarrow$ modéliser $\rightarrow$ identifier $\rightarrow$ optimiser, validé sur une machine industrielle (DMG Mori CMX600V, commande Siemens)}
     % ORAL : une phrase par verrou, en suivant les cartes de gauche à droite (1 min max).
 \end{frame}
 
 \begin{frame}
+    \vspace{-3mm}
     \assertion{Pour réguler l'énergie, la broche doit être pilotée par une loi de commande robuste, ce qui impose de revoir l'architecture de la commande numérique}
 
-    \vspace{1mm}
     \setlength{\hauteurcarte}{44mm}
-    \carte{0.32\linewidth}{CONSTAT}{Variations et perturbations}{\textbf{Paramétriques :} matériau (C35, titane), point de fonctionnement (1000 à 5000\,tr/min, étoile/triangle, PI à gains variables)\par\vspace{1mm}\textbf{Perturbations :} efforts de coupe, entrée/sortie de dent, bruit de mesure}\hfill
-    \carte[jvbleu]{0.32\linewidth}{PROPOSITION}{Synthèse de loi de commande robuste}{Synthèse $H_\infty$, $\mu$-synthèse ou CRONE à partir des \alert{bornes d'incertitude} identifiées (famille de modèles CLRIVFR)\par\vspace{1mm}Robustesse du degré de stabilité en boucle fermée, performances garanties, prise en compte des incertitudes paramétriques}\hfill
-    \carte[jvcorail]{0.32\linewidth}{IMPLICATION}{Architecture de la CN}{Boucle de vitesse Sinamics \alert{fermée et imposée} : impossible d'y loger son propre régulateur\par\vspace{1mm}OPC-UA trop lent : accès temps réel nécessaire (Profinet, consigne de couple)}
+    \carte{0.32\linewidth}{CONSTAT}{Variations et perturbations}{\textbf{Paramétriques}\begin{itemize}\item Matériau (C35, titane)\item Point de fonctionnement : 1000 à 5000\,tr/min, étoile/triangle, PI à gains variables\end{itemize}\textbf{Perturbations}\begin{itemize}\item Efforts de coupe, entrée/sortie de dent\item Bruit de mesure\end{itemize}}\hfill
+    \carte[jvbleu]{0.32\linewidth}{PROPOSITION}{Synthèse de loi de commande robuste}{\begin{itemize}\item $H_\infty$, $\mu$-synthèse ou CRONE\item À partir des \alert{bornes d'incertitude} identifiées (famille de modèles CLRIVFR)\item Degré de stabilité robuste en boucle fermée\item Performances garanties malgré les incertitudes paramétriques\end{itemize}}\hfill
+    \carte[jvcorail]{0.32\linewidth}{IMPLICATION}{Architecture de la CN}{\begin{itemize}\item Boucle de vitesse Sinamics \alert{fermée et imposée}\item Impossible d'y loger son propre régulateur\item OPC-UA trop lent : accès temps réel nécessaire (Profinet, consigne de couple)\end{itemize}}
 
     \aretenir{\textbf{Conclusion :} identifier et optimiser ne suffisent pas ; réguler l'énergie en production demande un régulateur robuste \emph{et} une commande numérique ouverte}
     % ORAL : partir de ce que la thèse a montré (modèle qui varie avec N, avec le matériau,
@@ -1216,13 +1241,12 @@
             \item Fiabiliser la mesure en ligne du moment pour estimer $K_m$
             \item Remplacer la platine par la puissance électrique : caractériser $\eta$ et la puissance à vide, exploiter le courant de couple
             $$
-            \mathcal{P}_\text{méca} = \eta (\mathcal{P}_\text{élec} - \mathcal{P}_\text{vide})
+            \mathcal{P}_\text{méca} = \alert{\eta} (\mathcal{P}_\text{élec} - \alert{\mathcal{P}_\text{vide}})
             $$
         \end{itemize}}\hfill
     \carte[jvbleu]{0.32\linewidth}{PISTES DE RECHERCHE}{Élargir l'optimisation}{%
         \begin{itemize}
             \item Trouver une grandeur présentant un minimum en $f_z$
-            \item Raie vibratoire vers 6300\,Hz comme contrainte de stabilité
             \item Régler les hyperparamètres de la RPEM pour affiner la convergence
         \end{itemize}}\hfill
     \carte[jvcorail]{0.32\linewidth}{LONG TERME}{Commande et industrialisation}{%
@@ -1238,7 +1262,7 @@
 
     \tuile{0.235\linewidth}{1}{revue (soumise)}\hfill
     \tuile{0.235\linewidth}{3}{conférences\\internationales}\hfill
-    \tuile{0.235\linewidth}{2}{conférence nationale}\hfill
+    \tuile{0.235\linewidth}{2}{conférences nationales}\hfill
     \tuile{0.235\linewidth}{2}{posters}
     \vspace{1mm}
 
@@ -1250,7 +1274,7 @@
             \item J. Vignaud, S. Victor, J.-Y. K’nevez, O. Cahuc, et P. Verlet, «~Closed-Loop System Identification Using Parallel PI Controller and Reference Prefiltering: White Noise Case~», dans European Control Conference (ECC), IEEE, 2025, p. 2309-2314.
             \item J. Vignaud, S. Victor, J.-Y. Knevez, O. Cahuc, et P. Verlet, «~Continuous-time closed-loop system identification using parallel PI controller and reference prefiltering: colored noise case~», dans World Congress IFAC, 2026, p. 667-672.
         \end{itemize}
-        \item \textbf{Conférence nationale} : 
+        \item \textbf{Conférences nationales} : 
         \begin{itemize}
             \item J. Vignaud, J.-Y. K’nevez, G. Albert, S. Victor, R. Laheurte, O. Cahuc, Ph. Verlet, «~Vers une instrumentation non-invasive pour l’analyse en temps réel de la puissance de fraisage: étude comparative avec une platine dynamométrique invasive~», dans Manufacturing’21, 2024.
             \item J. Vignaud, S. Victor, «~Closed-Loop System Identification Using Parallel PI Controller and Reference Prefiltering: White Noise Case~», dans Sagip CT Identification, 2024.
