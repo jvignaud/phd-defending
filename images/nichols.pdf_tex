@@ -1,0 +1,102 @@
+%% Creator: Inkscape 1.4.4 (dcaf3e7, 2026-05-05), www.inkscape.org
+%% PDF/EPS/PS + LaTeX output extension by Johan Engelen, 2010
+%% Accompanies image file 'nichols.pdf' (pdf, eps, ps)
+%%
+%% To include the image in your LaTeX document, write
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics{<filename>.pdf}
+%% To scale the image, write
+%%   \def\svgwidth{<desired width>}
+%%   \input{<filename>.pdf_tex}
+%%  instead of
+%%   \includegraphics[width=<desired width>]{<filename>.pdf}
+%%
+%% Images with a different path to the parent latex file can
+%% be accessed with the `import' package (which may need to be
+%% installed) using
+%%   \usepackage{import}
+%% in the preamble, and then including the image with
+%%   \import{<path to file>}{<filename>.pdf_tex}
+%% Alternatively, one can specify
+%%   \graphicspath{{<path to file>/}}
+%% 
+%% For more information, please see info/svg-inkscape on CTAN:
+%%   http://tug.ctan.org/tex-archive/info/svg-inkscape
+%%
+\begingroup%
+  \makeatletter%
+  \providecommand\color[2][]{%
+    \errmessage{(Inkscape) Color is used for the text in Inkscape, but the package 'color.sty' is not loaded}%
+    \renewcommand\color[2][]{}%
+  }%
+  \providecommand\transparent[1]{%
+    \errmessage{(Inkscape) Transparency is used (non-zero) for the text in Inkscape, but the package 'transparent.sty' is not loaded}%
+    \renewcommand\transparent[1]{}%
+  }%
+  \providecommand\rotatebox[2]{#2}%
+  \newcommand*\fsize{\dimexpr\f@size pt\relax}%
+  \newcommand*\lineheight[1]{\fontsize{\fsize}{#1\fsize}\selectfont}%
+  \ifx\svgwidth\undefined%
+    \setlength{\unitlength}{718.38712918bp}%
+    \ifx\svgscale\undefined%
+      \relax%
+    \else%
+      \setlength{\unitlength}{\unitlength * \real{\svgscale}}%
+    \fi%
+  \else%
+    \setlength{\unitlength}{\svgwidth}%
+  \fi%
+  \global\let\svgwidth\undefined%
+  \global\let\svgscale\undefined%
+  \makeatother%
+  \begin{picture}(1,0.62592503)%
+    \lineheight{1}%
+    \setlength\tabcolsep{0pt}%
+    \put(0.47434348,0.00585442){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Phase (degré)\end{tabular}}}}%
+    \put(0.02028375,0.28160785){\color[rgb]{0.12941176,0.12941176,0.12941176}\rotatebox{90}{\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}Gain (dB)\end{tabular}}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=1]{nichols.pdf}}%
+    \put(0.0489408,0.03682196){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}$-$360\end{tabular}}}}%
+    \put(0.12283843,0.03682196){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}$-$315\end{tabular}}}}%
+    \put(0.19673602,0.03682196){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}$-$270\end{tabular}}}}%
+    \put(0.27063335,0.03682196){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}$-$225\end{tabular}}}}%
+    \put(0.34453068,0.03682196){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}$-$180\end{tabular}}}}%
+    \put(0.41842939,0.03682196){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}$-$135\end{tabular}}}}%
+    \put(0.51113998,0.03682196){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}$-$90\end{tabular}}}}%
+    \put(0.58503869,0.03682196){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}$-$45\end{tabular}}}}%
+    \put(0.66515777,0.03682196){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.73769182,0.03682196){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}45\end{tabular}}}}%
+    \put(0.81158912,0.03682196){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}90\end{tabular}}}}%
+    \put(0.88095046,0.03682196){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}135\end{tabular}}}}%
+    \put(0.95484777,0.03682196){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}180\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=2]{nichols.pdf}}%
+    \put(0.03253863,0.05846609){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}$-$60\end{tabular}}}}%
+    \put(0.03253863,0.14442304){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}$-$40\end{tabular}}}}%
+    \put(0.03253863,0.23672404){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}$-$20\end{tabular}}}}%
+    \put(0.0695722,0.32902509){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}0\end{tabular}}}}%
+    \put(0.05098076,0.42132749){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}20\end{tabular}}}}%
+    \put(0.05098076,0.51362864){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}40\end{tabular}}}}%
+    \put(0.05098076,0.60593022){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}60\end{tabular}}}}%
+    \put(0.67836257,0.06481919){\color[rgb]{0.12941176,0.12941176,0.12941176}\transparent{0.14902003}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l} $-$60 dB\end{tabular}}}}%
+    \put(0.67834727,0.15117078){\color[rgb]{0.12941176,0.12941176,0.12941176}\transparent{0.14902003}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l} $-$40 dB\end{tabular}}}}%
+    \put(0.67818159,0.24729284){\color[rgb]{0.12941176,0.12941176,0.12941176}\transparent{0.14902003}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l} $-$20 dB\end{tabular}}}}%
+    \put(0.67781271,0.29158364){\color[rgb]{0.12941176,0.12941176,0.12941176}\transparent{0.14902003}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l} $-$12 dB\end{tabular}}}}%
+    \put(0.67671443,0.3355487){\color[rgb]{0.12941176,0.12941176,0.12941176}\transparent{0.14902003}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l} $-$6 dB\end{tabular}}}}%
+    \put(0.67438701,0.37081374){\color[rgb]{0.12941176,0.12941176,0.12941176}\transparent{0.14902003}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l} $-$3 dB\end{tabular}}}}%
+    \put(0.66501323,0.41924017){\color[rgb]{0.12941176,0.12941176,0.12941176}\transparent{0.14902003}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l} $-$1 dB\end{tabular}}}}%
+    \put(0.53139058,0.49764897){\color[rgb]{0.12941176,0.12941176,0.12941176}\transparent{0.14902003}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l} 0 dB\end{tabular}}}}%
+    \put(0.43488711,0.47189551){\color[rgb]{0.12941176,0.12941176,0.12941176}\transparent{0.14902003}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l} 0.25 dB\end{tabular}}}}%
+    \put(0.41130098,0.44919609){\color[rgb]{0.12941176,0.12941176,0.12941176}\transparent{0.14902003}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l} 0.5 dB\end{tabular}}}}%
+    \put(0.39776653,0.42385607){\color[rgb]{0.12941176,0.12941176,0.12941176}\transparent{0.14902003}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l} 1 dB\end{tabular}}}}%
+    \put(0.38839276,0.38465861){\color[rgb]{0.12941176,0.12941176,0.12941176}\transparent{0.14902003}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l} 3 dB\end{tabular}}}}%
+    \put(0.38606534,0.36323985){\color[rgb]{0.12941176,0.12941176,0.12941176}\transparent{0.14902003}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l} 6 dB\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=3]{nichols.pdf}}%
+    \put(0.74315533,0.58132995){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}1000 tr/min\end{tabular}}}}%
+    \put(0.74315533,0.55739106){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}2000 tr/min\end{tabular}}}}%
+    \put(0.74315533,0.5358317){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}3000 tr/min\end{tabular}}}}%
+    \put(0.74315533,0.51347916){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}3900 tr/min\end{tabular}}}}%
+    \put(0.74315533,0.49073006){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}4100 tr/min\end{tabular}}}}%
+    \put(0.74315533,0.46877394){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}5000 tr/min\end{tabular}}}}%
+    \put(0,0){\includegraphics[width=\unitlength,page=4]{nichols.pdf}}%
+  \end{picture}%
+\endgroup%

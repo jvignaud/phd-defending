@@ -2,6 +2,7 @@
 
 % --- Packages TikZ ---
 \usetikzlibrary{arrows}
+\newlength{\largspectro}% largeur de la figure spectro_vibration rognée (perspectives)
 \usetikzlibrary{arrows.meta}
 \usetikzlibrary{shapes.symbols}
 \usetikzlibrary{shapes.geometric}
@@ -93,6 +94,7 @@
 % --- Algorithmes (pseudo-code) ---
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\usepackage{transparent}% requis par images/nichols.pdf_tex (texte semi-transparent exporté par Inkscape)
 \algdef{SE}[DOWHILE]{Do}{doWhile}{\algorithmicdo}[1]{\algorithmicwhile\ #1}
 \algrenewcommand\algorithmicrequire{\textbf{Entrées :}}
 \algrenewcommand\algorithmicensure{\textbf{Sortie :}}
@@ -1232,29 +1234,86 @@
 \end{frame}
 
 \begin{frame}
-    \assertion{Perspectives : une instrumentation moins invasive, une optimisation élargie, une commande ouverte}
+    \assertion{Perspectives à court terme : remplacer la platine par la puissance électrique de la broche}
 
-    \vspace{2mm}
-    \setlength{\hauteurcarte}{42mm}
-    \carte{0.32\linewidth}{COURT TERME}{Industrialisation}{%
-        \begin{itemize}
-            \item Fiabiliser la mesure en ligne du moment pour estimer $K_m$
-            \item Remplacer la platine par la puissance électrique : caractériser $\eta$ et la puissance à vide, exploiter le courant de couple
-            $$
-            \mathcal{P}_\text{méca} = \alert{\eta} (\mathcal{P}_\text{élec} - \alert{\mathcal{P}_\text{vide}})
-            $$
-        \end{itemize}}\hfill
-    \carte[jvbleu]{0.32\linewidth}{PISTES DE RECHERCHE}{Élargir l'optimisation}{%
-        \begin{itemize}
-            \item Trouver une grandeur présentant un minimum en $f_z$
-            \item Régler les hyperparamètres de la RPEM pour affiner la convergence
-        \end{itemize}}\hfill
-    \carte[jvcorail]{0.32\linewidth}{LONG TERME}{Commande et industrialisation}{%
-        \begin{itemize}
-            \item Commande robuste de la broche ($H_\infty$, $\mu$-synthèse, CRONE)
-            \item Commande numérique ouverte et communication temps réel (Profinet)
-        \end{itemize}}
-    % ORAL : le long terme reprend la diapo précédente (commande robuste et architecture de la CN).
+    \begin{columns}[c]
+        \column{0.45\linewidth}
+        \setlength{\hauteurcarte}{0mm}
+        \carte{\linewidth}{COURT TERME}{Industrialisation}{%
+            \begin{itemize}
+                \item Fiabiliser la mesure en ligne du moment pour estimer $K_m$
+                \item Remplacer la platine, invasive et coûteuse, par la puissance électrique
+                \item Caractériser $\eta$ et $\mathcal{P}_\text{vide}$ sur la plage de fonctionnement
+                \item Exploiter le courant de couple du variateur
+            \end{itemize}
+            \[
+                \mathcal{P}_\text{méca} = \alert{\eta}\,(\mathcal{P}_\text{élec} - \alert{\mathcal{P}_\text{vide}})
+            \]}
+        \column{0.5\linewidth}
+        \begin{figure}
+            \centering
+            {\fontsize{5pt}{5pt}\selectfont
+                \def\svgwidth{0.85\textwidth}
+                \import{images/}{comp_puissance.pdf_tex}}
+            \caption{Puissances mécanique (modèle) et électrique (broche) : dynamiques cohérentes}
+        \end{figure}
+    \end{columns}
+    % ORAL : la figure est celle du chapitre 2 ; reste à caractériser eta et la puissance à vide.
+\end{frame}
+
+\begin{frame}
+    \assertion{Pistes de recherche : élargir l'optimisation au-delà de $V_c$}
+
+    \begin{columns}[c]
+        \column{0.5\linewidth}
+        \setlength{\hauteurcarte}{0mm}
+        \carte[jvbleu]{\linewidth}{PISTES DE RECHERCHE}{Élargir l'optimisation}{%
+            \begin{itemize}
+                \item Trouver une grandeur présentant un minimum en $f_z$
+                \item Régler les hyperparamètres de la RPEM pour affiner la convergence
+            \end{itemize}}
+        \column{0.45\linewidth}
+        \begin{figure}
+            \centering
+            % Seul le spectrogramme du milieu (axe y) est affiché : la figure complète
+            % (3 axes) est rognée par \clip. Ajuster 0.34 / 0.674 si le cadrage déborde.
+            \setlength{\largspectro}{1.9\linewidth}%
+            \begin{tikzpicture}
+                \clip (0.34\largspectro,0) rectangle (0.674\largspectro,0.52\largspectro);
+                \node[anchor=south west, inner sep=0pt] at (0,0)
+                    {\fontsize{4pt}{5pt}\selectfont\renewcommand{\tiny}{\fontsize{3.5pt}{4pt}\selectfont}%
+                     \def\svgwidth{\largspectro}\import{images/}{spectro_vibration.pdf_tex}};
+            \end{tikzpicture}
+            \caption{Spectrogramme des vibrations selon $\vec{y}$ en fonction de $V_c$}
+        \end{figure}
+    \end{columns}
+    % ORAL : la raie reste présente sur toute la plage de V_c : candidate pour une contrainte
+    % de stabilité dans l'optimisation. Figure complète (3 axes) en annexe « Analyse vibratoire ».
+\end{frame}
+
+\begin{frame}
+    \assertion{Perspectives à long terme : une commande robuste de la broche, sur une commande numérique ouverte}
+
+    \begin{columns}[c]
+        \column{0.42\linewidth}
+        \setlength{\hauteurcarte}{0mm}
+        \carte[jvcorail]{\linewidth}{LONG TERME}{Commande et industrialisation}{%
+            \begin{itemize}
+                \item Le modèle identifié \alert{varie avec la vitesse} de broche
+                \item Commande robuste de la broche ($H_\infty$, $\mu$-synthèse, CRONE) à partir de cette famille de modèles
+                \item Commande numérique ouverte et communication temps réel (Profinet)
+            \end{itemize}}
+        \column{0.55\linewidth}
+        \begin{figure}
+            \centering
+            {\fontsize{5pt}{5pt}\selectfont
+                \def\svgwidth{\textwidth}
+                \import{images/}{nichols.pdf_tex}}
+            \caption{Lieux de Nichols des modèles identifiés de 1000 à 5000\,tr/min}
+        \end{figure}
+    \end{columns}
+    % ORAL : la dispersion des lieux de Nichols avec la vitesse justifie une commande robuste
+    % plutôt qu'un réglage unique ; reprend la diapo précédente (architecture de la CN).
 \end{frame}
 
 \begin{frame}

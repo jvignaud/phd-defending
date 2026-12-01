@@ -113,7 +113,7 @@
     \put(0.62146371,0.32928053){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\tiny $-$30\end{tabular}}}}%
     \put(0.62146371,0.38922886){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\tiny $-$20\end{tabular}}}}%
     \put(0.62146371,0.4491771){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\tiny $-$10\end{tabular}}}}%
-    \put(0.66123411,0.25432071){\color[rgb]{0.12941176,0.12941176,0.12941176}\rotatebox{90}{\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\tiny Amplitude (dB)\end{tabular}}}}}%
+    \put(0.6685,0.25432071){\color[rgb]{0.12941176,0.12941176,0.12941176}\rotatebox{90}{\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\tiny Amplitude (dB)\end{tabular}}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=11]{spectro_vibration.pdf}}%
     \put(0.71768631,0.49391169){\color[rgb]{0.12941176,0.12941176,0.12941176}\makebox(0,0)[lt]{\lineheight{1.25}\smash{\begin{tabular}[t]{l}\textbf{Vibration sur l'axe $\vec{z}$}\end{tabular}}}}%
     \put(0,0){\includegraphics[width=\unitlength,page=12]{spectro_vibration.pdf}}%
